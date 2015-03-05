@@ -4,4 +4,3 @@
 * [**How to Contribute**](How-to-contribute)
 * [**PulsarIO Demo**](https://github.com/pulsarIO/realtime-analytics/wiki/PulsarIO-Demo)
 * [**Pulsar Home**](http://gopulsar.io)
-* [**How to contribute**](How-to-contribute)
