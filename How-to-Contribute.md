@@ -1,7 +1,7 @@
 #### Setup Dev Env
 * Join [Google Group](https://groups.google.com/forum/?hl=en#!forum/gopulsar) for general discussion
 * Fork on [GitHub](https://github.com/PulsarIO)
-* ...
+* How to setup your dev env for [IDEA](https://github.com/pulsarIO/realtime-analytics/wiki/Run-Demo-&-local-development-setup-with-IntelliJ-IDEA)
 
 
 #### Making Changes
