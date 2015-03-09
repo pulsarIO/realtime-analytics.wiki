@@ -8,7 +8,7 @@ Feel free to create issue and comment issue under github when you found any issu
 
 # Contribute Your Work
 
-Pulsar follow up the standard fork/pull model. And when you submit your first pull request, please sign a Contributor License Agreement and email it to DL-eBay-PulsarIO@ebay.com
+Pulsar follow up the standard fork/pull model. And when you submit your first pull request, please sign a [Contributor License Agreement](documents/eBay_SF_Individual_CLA.pdf) and email it to DL-eBay-PulsarIO@ebay.com,
 
 * Raise an issue on GitHub, describing the feature/enhancement/bug
 * Discuss with others in google group or issue comments, make sure the proposed changes fit in with what others are doing and have planned for the project
