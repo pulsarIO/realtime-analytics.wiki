@@ -85,14 +85,62 @@ Decorate first event referrer to all following events. The DecorateEvent can be 
 
 # Debugging sessionizer
 
-## @DebugSession
-
 ## @Debug
 
-# Accessing Session
+Debug is the built-in Esper annotation, it will print verbose message when it execute the EPL statement.
+
+
+## @DebugSession
+
+This is used to count the statement when it be executed, the above @Debug is quite heavy as it print huge logs.
+
+    // Will count the raw event which Referrer is not null and show it on monitoring page
+    @DebugSession(counter="NotNullReferrerCounter")                  
+    select * 
+    from PULSAREvent(Referrer is not null);
+
+    // Will count the raw event group by Referrer and show it on monitoring page
+    // Will be shown like Referrer-abc : 1234, Referrer-xyz: 3456
+    @DebugSession(counter="NotNullReferrerCounter", colname="Referrer ")                  
+    select Referrer  
+    from PULSAREvent(Referrer is not null);
+
+
+The counter can be accessed from http://host:port/EsperSessionizerCounter?$format=xml the @DebugSession have an optional audit attribute which do same thing as @Debug, print logs on the log file.
+
+# Accessing Session state and metadata
 
 The session state include metadata and states. it can be accessed via **metadata** and **session** variables on EPL. The metadata and states should be primitive types or list of primitive types, for complex type, better to encode/decode it as json string.
 
 The metadata is a map, and it can only be updated by above @UpdateMetadata, and it can be accessed in the EPL via **metadata** variable, to avoid cast the value, the metadata has multiple get methods to access the value by the type. metadata.string('xyz') will return string, metadata.boolean('abc') will return boolean. the para meter are the name of the keys. See [API](../blob/master/sessionizer/src/main/java/com/ebay/pulsar/sessionizer/esper/impl/AttributeMapVariable.java) for detail.
 
 Access the session is similar with the metadata, session is a map and have some additional attributes, See [API](../blob/master/sessionizer/src/main/java/com/ebay/pulsar/sessionizer/esper/impl/SessionVariable.java) for detail.
+
+For subsessionizer, it has two additional **parentSession** and **parentMetadata** variables to access its parent session data.
+
+# Output session metadata and states
+
+On raw event, it can use @DecorateEvent to add the metadata and states on the raw event.
+
+For example:
+
+    @DecorateEvent                    
+    select metadata.string('Referrer') as _Referrer 
+    from PULSAREvent(metadata.string('Referrer') is not null);
+
+    @DecorateEvent                    
+    select session.string('page') as _prevPage
+    from PULSAREvent(session.string('page') is not null);
+
+On marker event, by default, it will add all metadata into the session marker event. If it want to decorate more info, it need first make sure the marker event in the EventDefinition and then use @DecorateEvent.
+
+For example:
+
+    //Output pageviews on the session end event
+    @DecorateEvent
+    select session.filter({'pageviews'}) from SessionEndEvent;
+
+    // Output all session states on the session end event.
+    @DecorateEvent
+    select session.filter(null) from SessionEndEvent;
+
