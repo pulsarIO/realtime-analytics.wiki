@@ -23,6 +23,8 @@ The sessionizer utilizes Esper to do sessionization, it has two stages:
  
 Both stages sessionizer introduces a few annotations on top of Esper. When Esper statement matches the condition, it will trigger the annotation which annotated on that statement, then the listener registered on that annotation will be invoked.
 
+[Detail Annotation usage](Sessionizer-annotation-usage)
+
 ## First stage
 
 First stage input is the raw events to sessionizer, and it will determine the session profile which is applicable for the raw event. It uses @Session [See source](../tree/master/sessionizer/src/main/java/com/ebay/pulsar/sessionizer/esper/annotation) to provide the hint.
