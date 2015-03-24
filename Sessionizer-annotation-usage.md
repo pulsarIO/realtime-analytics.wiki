@@ -118,6 +118,8 @@ Access the session is similar with the metadata, session is a map and have some 
 
 For subsessionizer, it has two additional **parentSession** and **parentMetadata** variables to access its parent session data.
 
+The session and metadata can be both used on where filter and also select clause.
+
 # Output session metadata and states
 
 On raw event, it can use @DecorateEvent to add the metadata and states on the raw event.
