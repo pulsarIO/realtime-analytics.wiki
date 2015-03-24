@@ -89,4 +89,10 @@ Decorate first event referrer to all following events. The DecorateEvent can be 
 
 ## @Debug
 
+# Accessing Session
 
+The session state include metadata and states. it can be accessed via **metadata** and **session** variables on EPL. The metadata and states should be primitive types or list of primitive types, for complex type, better to encode/decode it as json string.
+
+The metadata is a map, and it can only be updated by above @UpdateMetadata, and it can be accessed in the EPL via **metadata** variable, to avoid cast the value, the metadata has multiple get methods to access the value by the type. metadata.string('xyz') will return string, metadata.boolean('abc') will return boolean. the para meter are the name of the keys. See [API](../blob/master/sessionizer/src/main/java/com/ebay/pulsar/sessionizer/esper/impl/AttributeMapVariable.java) for detail.
+
+Access the session is similar with the metadata, session is a map and have some additional attributes, See [API](../blob/master/sessionizer/src/main/java/com/ebay/pulsar/sessionizer/esper/impl/SessionVariable.java) for detail.
