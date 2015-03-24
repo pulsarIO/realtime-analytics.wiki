@@ -63,4 +63,30 @@ Save to session metadata, metadata will be stored as static info of the session,
 
 Store the ipv4 value into the metadata. And metadata can be accessed from **metadata.string('ip')** if the ipv4 type is string. 
 
+## @UpdateDuration 
+
+Change session max idle time.
+
+    @UpdateDuration
+    select 60000 as _duration_
+    from PULSAREvent (session.botEventCount = 1);
+
+Change session duration to 1 minute if it is a bot session.
+
+## @DecorateEvent 
+
+Decorate new event info into the current event.
+
+    @DecorateEvent                    
+    select metadata.string('Referrer') as _Referrer 
+    from PULSAREvent(metadata.string('Referrer') is not null);
+
+Decorate first event referrer to all following events. The DecorateEvent can be used on both raw event and sessin marker event. If use it on session marker event, the marker event should be declared on the EventDefition xml.
+
+# Debugging sessionizer
+
+## @DebugSession
+
+## @Debug
+
 
