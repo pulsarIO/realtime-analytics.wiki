@@ -33,7 +33,16 @@ Save sate to session, it will use the selected field (key-value map) to store it
     @UpdateState
     select p as page from PULSAREvent;
 
-Store the value of p tag into session variable page. The state can be accessed via **session.string('p')** if the p type is string. **session.int('p')** if p type is int. It can select one or more fields in the select clauses.
+Store the value of p tag into session variable page. The state can be accessed via **session.string('page')** if the p type is string. **session.int('page')** if p type is int. It can select one or more fields in the select clauses. The **p as page** is optional and you can use **p** directly if you want to use **p** as the name.
+
+## @UpdateCounter
+
+Create/Increase session counter
+
+    @UpdateCounter("HomePageView")
+    select * from PULSAREvent(pageGroup = 'HomePage');
+
+Increase the session counter HomePageView if the pageGroup is HomePage. The counter can be accessed from **session.int('HomePageView')** to read the counter.
 
 ## @AppendState
 
@@ -42,9 +51,16 @@ Append data into a list variable
     @AppendState(name="pageList ", colname="page", unique=”true”)
     select p as page from PULSAREvent;
 
-Append the current page to session pageList variable.You can use **session.list('pageList')** to read the data.
+Append the current page to session pageList variable, the AppendState has a optional maxLength to control whether the list is bounded or not, the unique indicate whether it include duplicated values. You can use **session.list('pageList')** to read the data.
 
+## @UpdateMetadata 
 
+Save to session metadata, metadata will be stored as static info of the session, and it will be added to the session marker event automatically. Most case is extract a few fields like IP, UserAgent from first event to store it in session.
 
+    @UpdateMetadata
+    select ipv4 as ip
+    from PULSAREvent (session.eventCount = 1);
+
+Store the ipv4 value into the metadata. And metadata can be accessed from **metadata.string('ip')** if the ipv4 type is string. 
 
 
