@@ -19,7 +19,7 @@ The [SessionizerConfig](../tree/master/sessionizer/src/main/java/com/ebay/pulsar
 The sessionizer utilizes Esper to do sessionization, it has two stages: 
 
 1. First stage it uses EPL to get the hints for how to do sessionization, then pass it to sessionizer engine to create/load session, this is controlled by the epl on the SessionizerConfig.
-2. Second stage it uses EPL to manipulate the session state. This is contorlled by the epl on each SessionProfile or SubSessionProfile.
+2. Second stage it uses EPL to manipulate the session state. This is controlled by the epl on each SessionProfile or SubSessionProfile.
  
 Both stages sessionizer introduces a few annotations on top of Esper. When Esper statement matches the condition, it will trigger the annotation which annotated on that statement, then the listener registered on that annotation will be invoked.
 
