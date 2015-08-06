@@ -191,6 +191,14 @@ On distributed environment, when run pulsar app, it should pass the zkserver and
 1. Run twittersample: sudo docker run -d --net=host -e JETSTREAM_ZKSERVER_HOST="zkserverip" -e JETSTREAM_MONGOURL="mongo://mongoserverip:27017/config" -e TWITTER4J_OAUTH_CONSUMERKEY= -e TWITTER4J_OAUTH_CONSUMERSECRET=  -e TWITTER4J_OAUTH_ACCESSTOKEN=  -e TWITTER4J_OAUTH_ACCESSTOKENSECRET= -t pulsar/twittersample
     Twittersample requires twitter oauth token, see https://dev.twitter.com/oauth/overview/application-owner-access-tokens
 
+#### Deploy multiple apps on single host
+
+It require do a port assignment to avoid port conflict on --net=host mode. Here is an example -
+sudo docker run -d --net=host **-e JETSTREAM_REST_BASEPORT=8076 -e JETSTREAM_APP_PORT=8007 -e JETSTREAM_CONTEXT_BASEPORT=16000 **-e JETSTREAM_ZKSERVER_HOST="172.17.0.63" -e JETSTREAM_MONGOURL="mongo://172.17.0.64:27017/config" -e METRIC_SERVER_HOST="172.17.0.74" -e METRIC_CALCULATOR_HOST="172.17.0.72" -t "pulsar/metricui"
+
+When start the container, use the JETSTREAM_REST_BASEPORT, JETSTREAM_APP_PORT, JETSTREAM_CONTEXT_BASEPORT to reassign the port. For detail - see [Port Assignment](https://github.com/pulsarIO/jetstream/wiki/JetStream-archetype)
+
+
 ## EC2 deployment
 
 Follow up the https://docs.docker.com/installation/amazon/ to setup the docker host. then follow above steps to start the pipeline.
