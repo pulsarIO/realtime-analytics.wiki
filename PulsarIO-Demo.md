@@ -1,7 +1,7 @@
 PulsarIODemo gives an example of the visualization solution for data analyzing. 
 
 # Pre-Request
-Please set up your pipeline following [Get-Started](../Get-Started)
+Please set up your pipeline following [Get-Started](./Get-Started)
 
 # User-behavior analytics demo
 
