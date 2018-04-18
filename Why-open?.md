@@ -1,0 +1,1 @@
+Why is editing this wiki open to everyone?
